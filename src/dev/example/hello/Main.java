@@ -23,7 +23,8 @@ public final class Main {
     /**
      * The options of {@code jpm hello}, as the descriptor in project.jsonc lists them.
      */
-    record Options(String name, boolean json) {}
+    record Options(String name, boolean json) {
+    }
 
     public static void main(String[] args) {
         Options o;
@@ -64,7 +65,8 @@ public final class Main {
                     if (i + 1 >= args.size()) throw new IllegalArgumentException("--name needs a name");
                     name = args.get(++i);
                 }
-                default -> throw new IllegalArgumentException("unknown option " + args.get(i) + "; see jpm hello --help");
+                default ->
+                        throw new IllegalArgumentException("unknown option " + args.get(i) + "; see jpm hello --help");
             }
         }
         return new Options(name, json);

@@ -11,8 +11,10 @@ It greets every module of the project it runs in, which shows the parts every ex
   call back) and `JPM_PROJECT_DIR`, `JPM_MODULE_DIR`, `JPM_MANIFEST`, `JPM_CONFIG` set. The extension asks
   that jpm about the project with jpm's client, `dev.jpm:jpm-api` (`JpmClient`, `jpm api`), and never reads
   `project.jsonc` itself.
-- **Settings**: users configure an extension in their `project.jsonc` under `"extensions": { "hello": { ... } }`;
-  `JPM_CONFIG` carries the module's manifest as JSON.
+- **Settings**: an extension reads its settings from a file of its own next to the user's `project.jsonc`,
+  such as `jpm-hello.jsonc` (in `JPM_PROJECT_DIR`, and in `JPM_MODULE_DIR` for a module's), as jpm-format and
+  jpm-publish do. `project.jsonc` holds none: its `"extensions"` declares extensions only, and jpm rejects
+  anything else there. `JPM_CONFIG` carries the module's manifest as JSON.
 
 ## Make it yours
 
