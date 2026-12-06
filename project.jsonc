@@ -41,6 +41,6 @@
     }
   },
   "extensions": {
-    "github:java-package-manager/jpm-format": "^0.8.1"
+    "github:java-package-manager/jpm-format": "#extension-manifest"
   }
 }
