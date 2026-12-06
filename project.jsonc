@@ -1,5 +1,5 @@
-// A jpm extension: `jpm hello` once a project declares it (`jpm add github:<you>/jpm-hello`).
-// Rename it by changing "name" (jpm-<command>), "main", the package, and the "extension" commands.
+// A jpm extension: `jpm hello` once a project declares it (`jpm add github:<you>/<repository>`).
+// Rename it by changing "name", "main", the package, and the "extension" block (its "id" and commands).
 {
   "name": "jpm-hello",
   "group": "dev.example",
@@ -16,12 +16,23 @@
   "test": {
     "org.junit.jupiter:junit-jupiter": "5.11.4"
   },
-  // what jpm tells IDEs about this extension (extensions/list); jpm never runs it to find out
+  // the extension manifest: jpm reads it when it installs the extension, never runs the extension to find out
   "extension": {
+    "id": "java-package-manager/jpm-extension-template",
     "description": "Say hello to every module",
     "commands": {
       "hello": {
         "description": "Print a greeting for every module of the project",
+        "run": ["java:dev.example.hello.Main"],
+        "requires": ["build"],
+        "arguments": [
+          {
+            "name": "module",
+            "description": "Modules to greet (default: every module)",
+            "repeatable": true,
+            "required": false
+          }
+        ],
         "options": {
           "--name": { "argument": "name", "description": "Who says hello (default: jpm)" },
           "--json": { "description": "Print the greetings as JSON" }
