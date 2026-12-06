@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      # the "extension" descriptor needs jpm 0.12.0 or newer
+      # the "extension" manifest needs jpm 0.23.0 or newer
       - uses: java-package-manager/setup-jpm@v1
       # every check, jpm-format's formatting and lint among them, then the tests
       - run: jpm check --frozen
