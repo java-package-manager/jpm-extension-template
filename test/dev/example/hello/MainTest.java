@@ -28,15 +28,24 @@ class MainTest {
 
     @Test
     void greetsEveryModule() {
-        assertEquals("jpm says hello to core 1.0.0\njpm says hello to app 1.2.0\n", Main.greetings(project(), new Main.Options(List.of(), "jpm", false)));
-        assertEquals(List.of(Map.of("module", "core", "greeting", "ann says hello to core 1.0.0"), Map.of("module", "app", "greeting",
-                "ann says hello to app 1.2.0")), Jsonc.parse(Main.greetings(project(), new Main.Options(List.of(), "ann", true))));
+        assertEquals(
+                "jpm says hello to core 1.0.0\njpm says hello to app 1.2.0\n",
+                Main.greetings(project(), new Main.Options(List.of(), "jpm", false)));
+        assertEquals(
+                List.of(
+                        Map.of("module", "core", "greeting", "ann says hello to core 1.0.0"),
+                        Map.of("module", "app", "greeting", "ann says hello to app 1.2.0")),
+                Jsonc.parse(Main.greetings(project(), new Main.Options(List.of(), "ann", true))));
     }
 
     @Test
     void greetsTheModulesNamed() {
-        assertEquals("jpm says hello to app 1.2.0\n", Main.greetings(project(), new Main.Options(List.of("app"), "jpm", false)));
-        assertThrows(IllegalArgumentException.class, () -> Main.greetings(project(), new Main.Options(List.of("web"), "jpm", false)));
+        assertEquals(
+                "jpm says hello to app 1.2.0\n",
+                Main.greetings(project(), new Main.Options(List.of("app"), "jpm", false)));
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> Main.greetings(project(), new Main.Options(List.of("web"), "jpm", false)));
     }
 
     @Test
@@ -52,7 +61,8 @@ class MainTest {
     void theManifestDeclaresWhatMainAccepts() throws IOException {
         Map<String, Object> manifest = (Map<String, Object>) Jsonc.parse(Files.readString(Path.of("project.jsonc")));
         Map<String, Object> extension = (Map<String, Object>) manifest.get("extension");
-        Map<String, Object> hello = (Map<String, Object>) ((Map<String, Object>) extension.get("commands")).get("hello");
+        Map<String, Object> hello =
+                (Map<String, Object>) ((Map<String, Object>) extension.get("commands")).get("hello");
         assertEquals(List.of("java:" + Main.class.getName()), hello.get("run"));
         Map<String, Map<String, Object>> options = (Map<String, Map<String, Object>>) hello.get("options");
         for (Map.Entry<String, Map<String, Object>> e : options.entrySet()) {

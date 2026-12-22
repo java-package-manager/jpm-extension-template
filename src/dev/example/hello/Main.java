@@ -18,15 +18,13 @@ import java.util.Map;
  * set, and the extension asks that jpm about the project over its protocol.
  */
 public final class Main {
-    private Main() {
-    }
+    private Main() {}
 
     /**
      * The arguments and options of {@code jpm hello}, as the manifest in project.jsonc declares them: the
      * modules to greet (empty for every module), who says hello, and whether to print JSON.
      */
-    record Options(List<String> modules, String name, boolean json) {
-    }
+    record Options(List<String> modules, String name, boolean json) {}
 
     public static void main(String[] args) {
         Options o;
