@@ -70,6 +70,8 @@ What the template does not use:
   `"hooks"` take it: `"after": { "test": ["java:dev.example.hello.Verify"] }`. Its failure fails the command.
 - **`"resolve"`**: makes the extension a source of `ext:<name>/<dependency>` dependencies; jpm runs it with
   `<dependency> <version>` and reads the JSON it prints.
+- **`"scope"`**: where the extension can be used: `"project"` (only in a project that declares it), `"global"` (only
+  with `jpm add -g` and `jpm x`) or `"any"`, the default. It needs jpm 0.36 or newer.
 - **`"checks"`**: checks `jpm check` runs, each with a `"description"` and a `"run"` of the same form.
 
 ## Make it yours
@@ -84,8 +86,8 @@ What the template does not use:
 
 ```sh
 jpm add github:<you>/<repository>      # declare it in a project (pinned in project.lock)
-jpm add -g github:<you>/<repository>   # or install it for every project
 jpm hello                               # its command, whatever the repository is called
+jpm x github:<you>/<repository>        # or run it once, without declaring it (jpm 0.36 or newer)
 ```
 
 jpm installs Git extensions from their tags: tag a release with the version in `project.jsonc` (`0.1.0`), and
